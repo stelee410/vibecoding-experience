@@ -1,0 +1,23 @@
+---
+description: 每次打开项目时加载经验文档，避免重复踩坑
+alwaysApply: true
+---
+
+# 经验文档目录
+
+**在开始开发前，务必阅读 `experience/` 目录下的文档**，尤其是涉及移动端、视口、聊天、PWA 等改动时。
+
+## 核心要点（来自 experience/mobile-adaptation-lumina-chat-hub.md）
+
+1. **视口高度**：使用 `var(--vh, 100dvh)`，由 `lib/viewportHeight.ts` 通过 `visualViewport.height` 动态更新，不要直接用 `100vh` 或 `h-screen`
+2. **禁用双指缩放**：viewport 加 `maximum-scale=1.0, user-scalable=no`，body 加 `touch-action: manipulation`
+3. **底部安全区**：`viewport-fit=cover` + `pb-[max(1rem, env(safe-area-inset-bottom))]`
+4. **聊天气泡**：小屏用 Portal 挂到 `document.body`，避免 overflow 影响
+5. **聊天滚动**：首次进入、用户发送、服务器返回非空时滚动到底部；服务器返回空时不滚动
+6. **PWA**：用 `standalone` 而非 `fullscreen`，避免 Chrome 视口 bug
+7. **overscroll**：`overscroll-behavior-y: none` 防止橡皮筋
+
+## 操作指引
+
+- 修改移动端/聊天相关代码前，先查阅 `experience/` 下对应文档
+- 新增经验时，在 `experience/` 下创建或更新 `.md` 文件，并在此规则中补充要点

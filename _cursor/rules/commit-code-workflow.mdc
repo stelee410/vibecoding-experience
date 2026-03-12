@@ -1,0 +1,28 @@
+---
+description: Workflow for committing code when user says "快速提交代码"
+alwaysApply: true
+---
+
+# 提交代码 工作流
+
+当用户说 **「快速提交代码」** 时，按以下流程执行：
+
+## 1. 查看变更
+
+运行 `git status` 和 `git diff` 了解当前变更内容。
+
+## 2. 提交代码
+
+依次执行：
+
+```bash
+git add .
+git commit -m "<commit message in English>"
+```
+
+## 规则
+
+- commit message **必须使用英文**
+- commit message 简明扼要，概括本次变更的内容和目的
+- 遵循 conventional commits 风格（如 `feat:`, `fix:`, `refactor:`, `docs:`, `chore:` 等前缀）
+- **不要** 执行 `git push`，除非用户明确要求

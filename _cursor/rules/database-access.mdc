@@ -1,0 +1,21 @@
+---
+description: 数据库访问方式和连接信息
+alwaysApply: true
+---
+
+# 数据库访问
+
+## 连接方式
+
+通过 Docker 容器执行 MySQL 命令，**不要**写 Go 脚本查询数据库：
+
+```bash
+docker exec linkyun-mysql mysql -u linkyun -plinkyunpassword linkyun_agent -e "YOUR SQL HERE"
+```
+
+## 连接信息
+
+所有数据库连接信息在 `linkyun-agent/.env` 文件中：
+
+- 容器名：`linkyun-mysql`（见 `deployments/docker/docker-compose.infrastructure.yml`）
+- 用户名/密码/库名：从 `.env` 的 `DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE` 读取

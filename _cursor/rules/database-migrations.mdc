@@ -1,0 +1,39 @@
+---
+description: 数据库迁移使用 golang-migrate 管理
+globs: internal/db/migrations/*.sql,deployments/docker/init.sql
+alwaysApply: false
+---
+
+# 数据库迁移规则
+
+## 工具：golang-migrate
+
+本项目使用 **golang-migrate** 管理数据库 schema。迁移文件位于 `internal/db/migrations/`，已嵌入二进制。
+
+## 迁移命令
+
+```bash
+# 应用所有待执行迁移
+go run ./cmd/migrate up
+
+# 回滚最近一次迁移
+go run ./cmd/migrate down
+
+# 查看当前版本
+go run ./cmd/migrate version
+```
+
+应用启动时会自动执行 `migrate up`。
+
+## 新增迁移
+
+```bash
+# 使用 migrate CLI 创建迁移文件对
+migrate create -ext sql -dir internal/db/migrations -seq add_xxx
+```
+
+然后将生成的 `*_add_xxx.up.sql` 和 `*_add_xxx.down.sql` 填入变更内容。
+
+## init.sql
+
+`deployments/docker/init.sql` 仅用于 Docker 首次启动时创建数据库，schema 由 migrate 管理。
